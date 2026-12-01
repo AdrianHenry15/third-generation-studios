@@ -13,26 +13,22 @@ export default function FeaturesSection() {
         {
             icon: <Rocket className="h-10 w-10 text-blue-500" />,
             title: "Website Design & Redesign",
-            description:
-                "Launch a site that makes your services clear and gives customers a direct way to inquire.",
+            description: "Launch a site that makes your services clear and gives customers a direct way to inquire.",
         },
         {
             icon: <Code2 className="h-10 w-10 text-purple-500" />,
             title: "SEO & Lead Tracking",
-            description:
-                "Set up search visibility and measure which pages generate inquiries.",
+            description: "Set up search visibility and measure which pages generate inquiries.",
         },
         {
             icon: <Cpu className="h-10 w-10 text-indigo-500" />,
             title: "Website Care",
-            description:
-                "Keep content current and get help when your site needs an update.",
+            description: "Keep content current and get help when your site needs an update.",
         },
         {
             icon: <Users className="h-10 w-10 text-cyan-500" />,
             title: "Custom Development",
-            description:
-                "Build custom features and integrations around the way your business works.",
+            description: "Build custom features and integrations around the way your business works.",
         },
     ];
 
@@ -67,9 +63,7 @@ export default function FeaturesSection() {
                     <h2 className="text-3xl md:text-4xl font-bold mb-4">
                         Website & Marketing <span className="gradient-text">Services</span>
                     </h2>
-                    <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-                        Design, launch, and maintain your website with one studio.
-                    </p>
+                    <p className="text-xl text-gray-400 max-w-2xl mx-auto">Design, launch, and maintain your website with one studio.</p>
                 </motion.div>
 
                 <motion.div
@@ -92,7 +86,7 @@ export default function FeaturesSection() {
                             <Card className="h-full bg-gray-900/50 border border-gray-800 hover:border-blue-500/50 transition-all duration-300">
                                 <CardHeader>
                                     <div className="mb-4">{feature.icon}</div>
-                                    <CardTitle className="text-xl">{feature.title}</CardTitle>
+                                    <CardTitle className="text-xl text-white">{feature.title}</CardTitle>
                                 </CardHeader>
                                 <CardContent>
                                     <CardDescription className="text-gray-400 text-base">{feature.description}</CardDescription>

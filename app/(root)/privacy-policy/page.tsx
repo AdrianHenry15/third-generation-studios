@@ -11,7 +11,7 @@ export default function PrivacyPolicyPage() {
     return (
         <DetailPage title="Privacy Policy" intro={description}>
             <p className="text-sm text-gray-400">
-                Effective <time dateTime="2026-11-25">November 25, 2026</time>
+                Effective <time dateTime="2027-1-1">January 1, 2027</time>
             </p>
 
             <section aria-labelledby="information-we-collect">

@@ -76,9 +76,9 @@ export default function ClientCollageSection() {
                             />
 
                             {/* Overlay */}
-                            <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-white/90 via-white/50 to-transparent p-5 opacity-100 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100 dark:from-black/80 dark:via-black/40">
-                                <h3 className="text-sm font-semibold">{client.name}</h3>
-                                <p className="mt-1 text-xs leading-snug text-gray-700 dark:text-gray-300"> {client.description}</p>
+                            <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/95 via-black/60 to-transparent p-5 opacity-100 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
+                                <h3 className="text-sm font-semibold text-white">{client.name}</h3>
+                                <p className="mt-1 text-xs leading-snug text-gray-200">{client.description}</p>
                             </div>
                         </Link>
                     ))}

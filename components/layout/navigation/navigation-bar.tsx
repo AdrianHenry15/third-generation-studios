@@ -46,9 +46,16 @@ export default function Navbar() {
                         focus-visible:ring-offset-gray-950
                     "
                 >
-                    <Image src="/logos/tgs-logo.png" alt="" width={40} height={40} priority className="size-9 object-contain sm:size-10" />
+                    <Image
+                        src="/tgs/tgs_asset.png"
+                        alt=""
+                        width={500}
+                        height={500}
+                        priority
+                        className="size-40 object-contain sm:size-48"
+                    />
 
-                    <span className="hidden text-sm font-semibold text-white lg:block">Third Generation Studios</span>
+                    {/* <span className="hidden text-sm font-semibold text-white lg:block">Third Generation Studios</span> */}
                 </Link>
 
                 <div className="flex items-center gap-1 sm:gap-2">

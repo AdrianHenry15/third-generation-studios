@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: { default: "Third Generation Studios | Web Design & SEO", template: "%s | Third Generation Studios" },
     alternates: undefined,
     verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
-    icons: { icon: "/logos/tgs-logo.png" },
+    icons: { icon: "/tgs/favicon.png" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -26,13 +26,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <html lang="en" suppressHydrationWarning>
             <body className="font-[Nunito_Variable,sans-serif]">
                 {measurementId && /^G-[A-Z0-9]+$/.test(measurementId) && <Analytics measurementId={measurementId} />}
-                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-                    "@context": "https://schema.org",
-                    "@type": "Organization",
-                    name: "Third Generation Studios",
-                    url: siteOrigin,
-                    logo: `${siteOrigin}/logos/tgs-logo.png`,
-                }) }} />
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{
+                        __html: JSON.stringify({
+                            "@context": "https://schema.org",
+                            "@type": "Organization",
+                            name: "Third Generation Studios",
+                            url: siteOrigin,
+                            logo: `${siteOrigin}/logos/tgs-logo.png`,
+                        }),
+                    }}
+                />
                 <Suspense fallback={<Loading />}>
                     <Toaster position="top-center" />
                     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
