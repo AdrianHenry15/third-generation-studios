@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: { default: "Third Generation Studios | Web Design & SEO", template: "%s | Third Generation Studios" },
     alternates: undefined,
     verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
-    icons: { icon: "/tgs/tgs-favicon.png" },
+    icons: { icon: "/tgs/tgs-favicon-filled.png" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
