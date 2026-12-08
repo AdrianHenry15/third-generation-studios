@@ -23,4 +23,5 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npx --no-install tsc --noEmit
+      - run: npm run test:contact
       - run: npm run build

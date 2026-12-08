@@ -9,6 +9,7 @@
         "build": "next build",
         "start": "next start",
         "lint": "eslint app components lib features",
+        "test:contact": "node --test --experimental-test-isolation=none tests/contact.test.mjs",
         "ts-prune": "ts-prune"
     },
     "author": "",

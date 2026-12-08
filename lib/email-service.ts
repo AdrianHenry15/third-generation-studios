@@ -60,7 +60,7 @@ function formatMessage(value: string) {
     return escapeHtml(value).replaceAll("\n", "<br />");
 }
 
-function buildTeamEmail(appName: string, submission: ContactSubmission) {
+function buildTeamEmail(appName: string, submission: ContactSubmission, submissionId?: string) {
     const name = escapeHtml(submission.name);
     const email = escapeHtml(submission.email);
     const company = escapeHtml(submission.company || "Not provided");
@@ -82,6 +82,7 @@ function buildTeamEmail(appName: string, submission: ContactSubmission) {
                             <h1 style="margin:0;font-size:26px;line-height:1.3;">
                                 New project inquiry
                             </h1>
+                            ${submissionId ? `<p style="color:#e4e4e7;">Inquiry reference: ${escapeHtml(submissionId)}</p>` : ""}
                         </div>
 
                         <div style="padding:32px;">
@@ -211,7 +212,7 @@ function buildConfirmationEmail(appName: string, submission: ContactSubmission) 
     `;
 }
 
-export async function sendContactEmails(app: EmailApp, submission: ContactSubmission) {
+export async function sendContactEmails(app: EmailApp, submission: ContactSubmission, submissionId?: string) {
     const resend = getResend();
     const config = getEmailApp(app);
 
@@ -221,7 +222,7 @@ export async function sendContactEmails(app: EmailApp, submission: ContactSubmis
             to: config.recipient,
             replyTo: submission.email,
             subject: `New ${submission.service} inquiry from ${submission.name}`,
-            html: buildTeamEmail(config.name, submission),
+            html: buildTeamEmail(config.name, submission, submissionId),
         },
         {
             from: config.from,
@@ -230,10 +231,10 @@ export async function sendContactEmails(app: EmailApp, submission: ContactSubmis
             subject: `We received your message | ${config.name}`,
             html: buildConfirmationEmail(config.name, submission),
         },
-    ]);
+    ], submissionId ? { idempotencyKey: `contact/${app}/${submissionId}` } : undefined);
 
-    if (error) {
-        throw new Error(error.message);
+    if (error || data?.data?.length !== 2) {
+        throw new Error("The contact email batch was not confirmed.");
     }
 
     return data;

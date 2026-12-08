@@ -1,0 +1,7 @@
+{
+    "git": {
+        "deploymentEnabled": {
+            "feature/rev-001-crm-lead-integration": false
+        }
+    }
+}
