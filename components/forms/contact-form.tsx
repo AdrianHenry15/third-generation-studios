@@ -6,18 +6,6 @@ import { AlertCircle, CheckCircle2, ChevronDown, Loader2, Send } from "lucide-re
 import { useState, useRef } from "react";
 import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 
-type ContactPayload = {
-    name: string;
-    email: string;
-    company: string;
-    service: string;
-    budget: string;
-    message: string;
-    website: string;
-    privacyAccepted: boolean;
-    turnstileToken: string;
-};
-
 type FormStatus =
     | {
           type: "idle";
@@ -58,6 +46,7 @@ export default function ContactForm({ initialService = "" }: { initialService?: 
     const [turnstileToken, setTurnstileToken] = useState("");
 
     const turnstileRef = useRef<TurnstileInstance>(null);
+    const pendingInquiry = useRef<{ details: string; id: string } | null>(null);
     const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
     async function handleSubmit(event: React.ChangeEvent<HTMLFormElement>) {
@@ -76,16 +65,13 @@ export default function ContactForm({ initialService = "" }: { initialService?: 
         const form = event.currentTarget;
         const formData = new FormData(form);
 
-        const payload: ContactPayload = {
-            name: String(formData.get("name") || ""),
-            email: String(formData.get("email") || ""),
-            company: String(formData.get("company") || ""),
-            service: String(formData.get("service") || ""),
-            budget: String(formData.get("budget") || ""),
-            message: String(formData.get("message") || ""),
-            website: String(formData.get("website") || ""),
-            privacyAccepted: formData.get("privacyAccepted") === "on",
-            turnstileToken,
+        const inquiry = {
+            name: String(formData.get("name") || "").trim(),
+            email: String(formData.get("email") || "").trim(),
+            company: String(formData.get("company") || "").trim(),
+            service: String(formData.get("service") || "").trim(),
+            budget: String(formData.get("budget") || "").trim(),
+            message: String(formData.get("message") || "").trim(),
         };
 
         setIsSubmitting(true);
@@ -95,12 +81,23 @@ export default function ContactForm({ initialService = "" }: { initialService?: 
         });
 
         try {
+            const details = JSON.stringify(inquiry);
+            if (pendingInquiry.current?.details !== details) {
+                pendingInquiry.current = { details, id: crypto.randomUUID() };
+            }
+
             const response = await fetch("/api/contact", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
                 },
-                body: JSON.stringify(payload),
+                body: JSON.stringify({
+                    ...inquiry,
+                    submissionId: pendingInquiry.current.id,
+                    website: String(formData.get("website") || ""),
+                    privacyAccepted: formData.get("privacyAccepted") === "on",
+                    turnstileToken,
+                }),
             });
 
             const result = (await response.json()) as {
@@ -119,6 +116,7 @@ export default function ContactForm({ initialService = "" }: { initialService?: 
             });
 
             if (result.delivered) window.dispatchEvent(new Event("tgs:inquiry-submitted"));
+            pendingInquiry.current = null;
             form.reset();
         } catch (error) {
             setStatus({

@@ -1,11 +1,13 @@
 import { contactServices } from "@/features/contact/services";
 import { NextResponse } from "next/server";
 
+import { saveCoffeeShopLead } from "@/lib/coffee-shop-crm";
 import { sendContactEmails, type ContactSubmission } from "@/lib/email-service";
 
 export const runtime = "nodejs";
 
 const MAX_REQUEST_SIZE = 25_000;
+const SUBMISSION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
 const serviceOptions = Object.values(contactServices);
 
@@ -195,19 +197,47 @@ export async function POST(request: Request) {
             return NextResponse.json({ success: false, message: "Verification failed. Please try again." }, { status: 400 });
         }
 
-        /*
-         * Keep the app key server-side so visitors cannot
-         * select another application's configuration.
-         */
-        await sendContactEmails("tgs", submission);
+        const integrate = process.env.TGS_CRM_LEADS_ENABLED === "true";
+        const submissionId = getString(payload.submissionId).toLowerCase();
+        let messageToVisitor = "Your project inquiry was submitted successfully.";
+
+        if (integrate && SUBMISSION_ID.test(submissionId)) {
+            const [crm, emailAccepted] = await Promise.all([
+                saveCoffeeShopLead(submissionId, submission),
+                sendContactEmails("tgs", submission, submissionId).then(() => true, () => false),
+            ]);
+
+            if (!crm.saved || !emailAccepted) {
+                console.error("Contact inquiry delivery incomplete.", {
+                    submissionId,
+                    crm: crm.saved ? "saved" : crm.reason,
+                    emailAccepted,
+                });
+            }
+
+            if (!crm.saved && !emailAccepted) {
+                return NextResponse.json({
+                    success: false,
+                    message: "We couldn't confirm that we received your inquiry. Please try again.",
+                }, { status: 503 });
+            }
+
+            if (!emailAccepted) {
+                messageToVisitor = "We received your inquiry. Your confirmation email may not arrive.";
+            }
+        } else {
+            // Older form pages can still submit through the existing email-only path.
+            if (integrate) console.warn("Contact inquiry skipped CRM because it had no valid submission ID.");
+            await sendContactEmails("tgs", submission);
+        }
 
         return NextResponse.json({
             success: true,
             delivered: true,
-            message: "Your project inquiry was submitted successfully.",
+            message: messageToVisitor,
         });
-    } catch (error) {
-        console.error("Contact form submission failed:", error);
+    } catch {
+        console.error("Contact form submission failed.");
 
         return NextResponse.json(
             {
