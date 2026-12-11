@@ -4,8 +4,6 @@ import { Metadata } from "next";
 import "@fontsource-variable/nunito";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "react-hot-toast";
-import { Suspense } from "react";
-import Loading from "./loader";
 import Analytics from "@/features/marketing/analytics";
 import { pageMetadata, siteOrigin } from "@/features/marketing/site";
 
@@ -38,12 +36,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                         }),
                     }}
                 />
-                <Suspense fallback={<Loading />}>
-                    <Toaster position="top-center" />
-                    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
-                        {children}
-                    </ThemeProvider>
-                </Suspense>
+                <Toaster position="top-center" />
+                <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+                    {children}
+                </ThemeProvider>
             </body>
         </html>
     );

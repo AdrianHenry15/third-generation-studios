@@ -109,10 +109,10 @@ export default function Footer() {
                         <h4 className="text-lg font-semibold mb-4">Contact Us</h4>
                         <ul className="space-y-4">
                             <li className="flex items-start">
-                                <Mail className="h-5 w-5 text-purple-500 mr-3 mt-0.5" />
+                                <Mail className="h-5 w-5 shrink-0 text-purple-500 mr-3 mt-0.5" />
                                 <a
                                     href="mailto:ahenry@thirdgenerationstudios.com"
-                                    className="text-gray-400 hover:text-green-400 transition-colors"
+                                    className="min-w-0 text-gray-400 hover:text-green-400 transition-colors [overflow-wrap:anywhere]"
                                 >
                                     ahenry@thirdgenerationstudios.com
                                 </a>
