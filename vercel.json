@@ -1,7 +1,8 @@
 {
     "git": {
         "deploymentEnabled": {
-            "feature/rev-001-crm-lead-integration": false
+            "feature/rev-001-crm-lead-integration": false,
+            "feature/tgs-001-documentation": false
         }
     }
 }

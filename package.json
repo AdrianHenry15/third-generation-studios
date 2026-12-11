@@ -10,6 +10,7 @@
         "start": "next start",
         "lint": "eslint app components lib features",
         "test:contact": "node --test --experimental-test-isolation=none tests/contact.test.mjs",
+        "test:docs": "node --test tests/docs.test.mjs",
         "ts-prune": "ts-prune"
     },
     "author": "",
