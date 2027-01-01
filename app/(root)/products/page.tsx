@@ -3,7 +3,7 @@ import ProductCards from "@/features/marketing/product-cards";
 import { pageMetadata } from "@/features/marketing/site";
 
 const title = "Products from Third Generation Studios";
-const description = "Explore CoffeeShop CRM and preview the upcoming TGS Website Manager.";
+const description = "Explore Coffeeshop, our CRM and commerce platform, and TGS Website Manager for ongoing website care.";
 export const metadata = pageMetadata("/products", title, description);
 
 export default function ProductsPage() {
