@@ -27,13 +27,14 @@ export default function Home() {
                 <HeroSection />
             </motion.div>
 
+            <section id="products" className="scroll-mt-24 container mx-auto px-4 py-20">
+                <h2 className="gradient-text mb-8 text-center text-3xl font-bold">Tools to run and grow your business</h2>
+                <ProductCards />
+            </section>
+
             <ClientSection />
             <FeaturesSection />
             <WhyChooseUs />
-            <section id="products" className="container mx-auto px-4 py-20">
-                <h2 className="gradient-text mb-8 text-center text-3xl font-bold">Products from TGS</h2>
-                <ProductCards />
-            </section>
             <FaqSection />
             <CtaSection />
         </main>

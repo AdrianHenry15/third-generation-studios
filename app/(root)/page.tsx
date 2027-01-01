@@ -3,8 +3,8 @@ import { pageMetadata } from "@/features/marketing/site";
 
 export const metadata = pageMetadata(
     "/",
-    "Web Design & Digital Marketing",
-    "Third Generation Studios builds, improves, and maintains websites for service businesses.",
+    "Web Design, Website Care & Business Software",
+    "Third Generation Studios builds and maintains websites and offers Coffeeshop CRM, commerce tools, and Website Manager for growing businesses.",
 );
 
 export default Home;

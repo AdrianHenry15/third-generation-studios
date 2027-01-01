@@ -102,8 +102,7 @@ export default function HeroSection() {
                         </motion.h1>
 
                         <motion.p variants={itemVariants} className="text-xl text-slate-300 mb-8 leading-relaxed max-w-lg">
-                            We build <span className="text-green-400 font-semibold">websites for service businesses</span> and help
-                            customers find you, understand what you offer, and get in touch.
+                            We build <span className="text-green-400 font-semibold">websites and business software</span> to help you attract customers, manage your operations, and keep your website moving forward.
                         </motion.p>
 
                         <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 mb-8">
@@ -126,6 +125,12 @@ export default function HeroSection() {
                                         <Zap className="ml-2 w-5 group-hover:rotate-12 transition-transform" />
                                     </span>
                                 </Button>
+                            </Link>
+                        </motion.div>
+
+                        <motion.div variants={itemVariants} className="mb-6">
+                            <Link href="#products" className="inline-flex min-h-11 items-center gap-2 font-semibold text-green-300 hover:underline">
+                                Explore Coffeeshop &amp; Website Manager <ArrowRight aria-hidden="true" className="size-4" />
                             </Link>
                         </motion.div>
 
