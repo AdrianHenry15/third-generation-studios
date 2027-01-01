@@ -1,6 +1,7 @@
 {
     "git": {
         "deploymentEnabled": {
+            "release/coffee-release-003": false,
             "feature/rev-001-crm-lead-integration": false,
             "feature/tgs-001-documentation": false
         }
