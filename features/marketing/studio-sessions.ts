@@ -15,4 +15,9 @@ export const studioSessions: StudioSession[] = [
         title: "Studio Session Tryouts | December 2026",
         spotifyUrl: "https://open.spotify.com/playlist/4z3vACDkE9pfFxezE9XRPe?si=ik6zwN39RG-ozaUXZjwlrQ",
     },
+    {
+        month: "2027-01",
+        title: "Studio Session Tryouts | January 2027",
+        spotifyUrl: "https://open.spotify.com/playlist/0uuvfuHzJMGSQTDQcKRo3N",
+    },
 ];
