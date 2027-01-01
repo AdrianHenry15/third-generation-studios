@@ -28,13 +28,13 @@ type DocsGroup = {
 export const introduction: DocsArticle = {
     slug: "",
     title: "Introduction",
-    description: "Find out how to get started with CoffeeShop CRM, request changes in Website Manager, or get help with your website.",
+    description: "Find out how to get started with Coffeeshop CRM, request changes in Website Manager, or get help with your website.",
     sections: [
         {
             id: "coffeeshop-crm",
-            title: "CoffeeShop CRM",
-            paragraphs: ["Use a shared workspace to keep track of leads and customers. CoffeeShop CRM is in early beta. The getting started guide explains how to request access and where to begin."],
-            links: [{ href: "/docs/coffeeshop-crm/getting-started", label: "Get started with CoffeeShop CRM" }],
+            title: "Coffeeshop CRM",
+            paragraphs: ["Use a shared workspace to keep track of leads and customers. Coffeeshop brings customer records, operations, and product catalogs into one workspace. The getting started guide explains how to create an account."],
+            links: [{ href: "/docs/coffeeshop-crm/getting-started", label: "Get started with Coffeeshop CRM" }],
         },
         {
             id: "website-manager",
@@ -51,26 +51,26 @@ export const introduction: DocsArticle = {
     ],
 };
 
-const crmBeta = "CoffeeShop CRM is in early beta. The options you see depend on your workspace access.";
+const crmAccess = "The options you see in Coffeeshop depend on your plan and workspace access.";
 
 export const docsGroups: DocsGroup[] = [
     {
         slug: "coffeeshop-crm",
-        title: "CoffeeShop CRM",
+        title: "Coffeeshop CRM",
         articles: [
             {
                 slug: "getting-started",
                 title: "Getting started",
-                description: "Request early beta access, open your workspace, and start tracking leads and customers.",
-                notice: crmBeta,
+                description: "Create an account, open your workspace, and start tracking leads and customers.",
+                notice: crmAccess,
                 sections: [
                     {
                         id: "get-access",
                         title: "Get access",
-                        paragraphs: ["Request beta access if you’re new to CoffeeShop CRM. If your team has invited you, sign in with the email address the invitation was sent to and accept the workspace invitation."],
+                        paragraphs: ["Create a Coffeeshop account if you’re new. If your team has invited you, sign in with the email address the invitation was sent to and accept the workspace invitation."],
                         links: [
-                            { href: "/products/coffeeshop-crm", label: "View CoffeeShop CRM beta information" },
-                            { href: "/contact-us?service=crm-beta", label: "Request beta access" },
+                            { href: "/products/coffeeshop-crm", label: "Explore Coffeeshop" },
+                            { href: "https://coffeeshopcrm.thirdgenerationstudios.com/signup", label: "Create an account" },
                         ],
                     },
                     {
@@ -88,7 +88,7 @@ export const docsGroups: DocsGroup[] = [
                 slug: "workspaces",
                 title: "Workspaces",
                 description: "Choose the right workspace and understand how its settings and team access work.",
-                notice: crmBeta,
+                notice: crmAccess,
                 sections: [
                     {
                         id: "choose-a-workspace",
@@ -111,7 +111,7 @@ export const docsGroups: DocsGroup[] = [
                 slug: "leads",
                 title: "Leads",
                 description: "Capture an opportunity, track a follow-up, and convert a lead to a customer.",
-                notice: crmBeta,
+                notice: crmAccess,
                 sections: [
                     {
                         id: "add-a-lead",
@@ -130,7 +130,7 @@ export const docsGroups: DocsGroup[] = [
                     {
                         id: "convert-a-lead",
                         title: "Convert a lead",
-                        paragraphs: ["When an opportunity becomes a customer, choose Convert on the lead. CoffeeShop CRM creates a linked customer record that you can find under Customers."],
+                        paragraphs: ["When an opportunity becomes a customer, choose Convert on the lead. Coffeeshop CRM creates a linked customer record that you can find under Customers."],
                         links: [{ href: "/docs/coffeeshop-crm/customers", label: "Read the Customers guide" }],
                     },
                 ],
@@ -139,7 +139,7 @@ export const docsGroups: DocsGroup[] = [
                 slug: "customers",
                 title: "Customers",
                 description: "Add a customer directly or find someone you converted from a lead.",
-                notice: crmBeta,
+                notice: crmAccess,
                 sections: [
                     {
                         id: "create-a-customer",
@@ -161,7 +161,7 @@ export const docsGroups: DocsGroup[] = [
                 slug: "catalog",
                 title: "Catalog",
                 description: "Organize products and services with templates, catalog items, and publication controls.",
-                notice: crmBeta,
+                notice: crmAccess,
                 sections: [
                     {
                         id: "start-with-a-template",
