@@ -2,7 +2,9 @@
     "git": {
         "deploymentEnabled": {
             "feature/rev-001-crm-lead-integration": false,
-            "feature/tgs-001-documentation": false
+            "feature/tgs-001-documentation": false,
+            "feature/coffee-int-001-storefront": false,
+            "release/tgs-release-005": false
         }
     }
 }

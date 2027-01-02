@@ -28,13 +28,18 @@ type DocsGroup = {
 export const introduction: DocsArticle = {
     slug: "",
     title: "Introduction",
-    description: "Find out how to get started with Coffeeshop CRM, request changes in Website Manager, or get help with your website.",
+    description: "Learn how to manage your business in Coffeeshop, publish products to connected websites, and use TGS Website Manager.",
     sections: [
         {
             id: "coffeeshop-crm",
             title: "Coffeeshop CRM",
-            paragraphs: ["Use a shared workspace to keep track of leads and customers. Coffeeshop brings customer records, operations, and product catalogs into one workspace. The getting started guide explains how to create an account."],
-            links: [{ href: "/docs/coffeeshop-crm/getting-started", label: "Get started with Coffeeshop CRM" }],
+            paragraphs: ["Coffeeshop brings customer relationships, business operations, product catalogs and commerce into one organization-specific workspace."],
+            links: [
+                { href: "/docs/coffeeshop-crm/getting-started", label: "Get started with Coffeeshop CRM" },
+                { href: "/docs/coffeeshop-crm/commerce", label: "Manage products and variants" },
+                { href: "/docs/coffeeshop-crm/plans-and-billing", label: "Plans and billing" },
+                { href: "/docs/coffeeshop-crm/whats-new", label: "Latest release" },
+            ],
         },
         {
             id: "website-manager",
@@ -80,6 +85,7 @@ export const docsGroups: DocsGroup[] = [
                             "Open the workspace you want to work in. If you’re setting up a new workspace, check its business details and timezone in Settings.",
                             "Open Leads to record a new opportunity and the details you’ll need to follow up.",
                             "Open Customers to find existing records or add a customer you already work with.",
+                            "Use Catalog to manage product and service information. Open Commerce to review storefront products, variants, retail prices and supplier details when configured.",
                         ],
                     },
                 ],
@@ -160,7 +166,7 @@ export const docsGroups: DocsGroup[] = [
             {
                 slug: "catalog",
                 title: "Catalog",
-                description: "Organize products and services with templates, catalog items, and publication controls.",
+                description: "Organize products and services with templates, catalog items, publication controls, and the product browsing tools.",
                 notice: crmAccess,
                 sections: [
                     {
@@ -181,7 +187,15 @@ export const docsGroups: DocsGroup[] = [
                         id: "draft-and-published-items",
                         title: "Draft and published items",
                         paragraphs: ["A new draft item stays out of connected website catalog results until you publish it. The Catalog list shows each item’s status."],
-                        links: [{ href: "/docs/coffeeshop-crm/working-drafts", label: "Prepare changes to an already-published item" }],
+                        links: [
+                            { href: "/docs/coffeeshop-crm/working-drafts", label: "Prepare changes to an already-published item" },
+                            { href: "/docs/coffeeshop-crm/website-connections", label: "Connect a website to your published catalog" },
+                        ],
+                    },
+                    {
+                        id: "browse-products",
+                        title: "Browse products",
+                        paragraphs: ["Use the product browsing controls to switch between a sliding carousel and a grid, search by product name, filter by status, or sort by name. These controls change how you view records, not their publication status."],
                     },
                 ],
             },
@@ -189,7 +203,7 @@ export const docsGroups: DocsGroup[] = [
                 slug: "working-drafts",
                 title: "Working drafts",
                 description: "Prepare changes to a published catalog item while its current version stays live.",
-                notice: "Working drafts are a beta workflow and availability may vary. Follow these steps if your workspace shows Edit product on a published catalog item.",
+                notice: "Follow these steps if your workspace shows Edit product on a published catalog item. Editing and publishing require the appropriate permissions.",
                 sections: [
                     {
                         id: "open-a-working-draft",
@@ -207,6 +221,141 @@ export const docsGroups: DocsGroup[] = [
                             "When the edits are ready, select Publish changes to update the published item.",
                             "Use Discard draft to remove the working draft and keep the currently published version.",
                         ],
+                    },
+                ],
+            },
+            {
+                slug: "commerce",
+                title: "Commerce",
+                description: "Review storefront merchandise, supplier availability, variants, prices and estimated product margins.",
+                notice: "The test integration supports Stripe test checkout for approved storefronts. Live payments and supplier submission remain disabled.",
+                sections: [
+                    {
+                        id: "open-commerce",
+                        title: "Open Commerce",
+                        steps: [
+                            "Select the organization whose products you want to manage.",
+                            "In the Products & Commerce navigation area, open Commerce.",
+                            "Review the visible product, variant, supplier and order counts. Select Open catalog to return to product and service records.",
+                        ],
+                    },
+                    {
+                        id: "browse-merchandise",
+                        title: "Browse merchandise",
+                        paragraphs: ["Product cards show the brand, product name, retail price or price range, status and available variants. Switch between the carousel and grid, use the search field, filter by status, or sort by name. The product list is limited to your workspace."],
+                    },
+                    {
+                        id: "manage-variants",
+                        title: "Manage variants and draft pricing",
+                        steps: [
+                            "Select Manage variants on a merchandise card.",
+                            "Review the variant name, supplier cost, retail price, estimated margin and supplier availability.",
+                            "For a draft product and draft variant, edit the retail price in dollars and select Save. Active variants are not editable through this draft pricing control.",
+                            "Review all variants and their customer-facing prices before requesting publication.",
+                        ],
+                        paragraphs: ["The displayed margin is retail price minus the recorded supplier cost, divided by retail price. It is not final profit: shipping, taxes, fees and other expenses are excluded. Supplier availability reflects the last imported data, not a live stock guarantee."],
+                    },
+                    {
+                        id: "publication-and-orders",
+                        title: "Publication and order readiness",
+                        paragraphs: ["A product can appear on an authorized website feed only when the associated Catalog item is published, its Commerce product is active and eligible variants are active and available. A draft or supplier import is not permission to publish. Review the public name, summary, images, price and variants before publication.", "Contact TGS to complete storefront setup and publication where these controls are not available in your workspace. Products displayed on a website do not by themselves enable purchasing."],
+                        links: [{ href: "/docs/coffeeshop-crm/website-connections", label: "Connect a website to Commerce" }],
+                    },
+                ],
+            },
+            {
+                slug: "website-connections",
+                title: "Website connections",
+                description: "Connect external websites to published catalog items and configure a scoped Commerce merchandise feed.",
+                notice: "Catalog, the storefront feed, and Stripe test checkout use separate credentials. Workspace managers can issue Commerce keys after configuring the storefront scope.",
+                sections: [
+                    {
+                        id: "catalog-connection",
+                        title: "Create a Catalog connection",
+                        steps: [
+                            "Open Catalog in the correct organization, then select Website connections.",
+                            "Create a named connection for each website or environment. New connections begin disabled.",
+                            "Store the connection key securely on the website server. Enable the connection only when you are ready to expose published items.",
+                        ],
+                        paragraphs: ["Existing Catalog connections continue to use their original Catalog endpoints. Never expose the read key to browser code or commit it to source control. Disable the connection to revoke access and rotate a compromised key."],
+                    },
+                    {
+                        id: "commerce-feed",
+                        title: "Set up a scoped Commerce website feed",
+                        paragraphs: ["Under Website connections, choose a storefront and its exact published brand. Save the scope, copy its feed key once, and enable the website connection. Test checkout also requires an operator-approved Stripe account and return URLs before a manager can issue the checkout key.", "A website developer configures COFFEESHOP_ORIGIN and COFFEESHOP_READ_KEY on the server only. Do not use NEXT_PUBLIC_ variables or share Catalog credentials as Commerce keys."],
+                        links: [{ href: "/contact-us?service=crm-beta", label: "Request Commerce website setup" }],
+                    },
+                    {
+                        id: "product-read-api",
+                        title: "Read published products",
+                        paragraphs: ["Use GET /api/commerce/v1/products with a Bearer Commerce read key to retrieve up to 20 products per page. Use ?page=2 and pagination.hasMore to read additional pages. GET /api/commerce/v1/products/[slug] retrieves a single visible product.", "The feed includes storefront name, brand, currency, public product name, slug, Catalog summary, primary image and eligible variant IDs, fulfillment types, names and retail prices in cents. Signed Catalog image URLs expire after ten minutes; refresh product data rather than persisting those URLs.", "A 401 means credentials or the connection are unavailable; 404 means a requested product is not visible; 429 indicates a connection limit. Hide merchandise when the feed is unavailable or the returned brand does not match the intended storefront. Keep this API server-side and do not cache responses across websites."],
+                    },
+                    {
+                        id: "publish-and-verify",
+                        title: "Publish and verify the website",
+                        steps: [
+                            "Review the intended product images, public descriptions, price and variant availability in Coffeeshop.",
+                            "Confirm the product and its Catalog item meet the publication requirements.",
+                            "Verify the connected website shows only the intended brand, products and prices. Confirm drafts and hidden items are not shown.",
+                            "Revoke the feed key to withdraw products and perks. Revoke the checkout key to stop new test checkout requests. Disable the website connection to suspend both.",
+                        ],
+                        links: [{ href: "/docs/coffeeshop-crm/commerce", label: "Commerce product management" }],
+                    },
+                ],
+            },
+            {
+                slug: "plans-and-billing",
+                title: "Plans and billing",
+                description: "Understand the Free, Starter and Pro plans, workspace limits and subscription management.",
+                notice: "Your actual allowance depends on your subscription and any existing managed Partner agreement or legacy benefits.",
+                sections: [
+                    {
+                        id: "monthly-plans",
+                        title: "Monthly plans",
+                        paragraphs: ["Free is $0 per month, Starter is $24 per month, and Pro is $59 per month. The plans provide different resource allowances for your workspace. Check Billing for your organization's current plan and effective access."],
+                        links: [{ href: "/products/coffeeshop-crm", label: "Explore Coffeeshop plans" }],
+                    },
+                    {
+                        id: "manage-billing",
+                        title: "Manage your subscription",
+                        steps: [
+                            "Choose your organization and open Billing.",
+                            "Only an organization owner can manage its subscription.",
+                            "Review the displayed current plan, subscription status and available upgrade or billing management actions.",
+                            "Follow the displayed billing flow to confirm any changes.",
+                        ],
+                    },
+                    {
+                        id: "limits-and-existing-agreements",
+                        title: "Understand workspace limits",
+                        paragraphs: ["Plan allowances cover resources such as team members, customers, leads, estimates, jobs, catalog items and storage. Allowances apply to the organization rather than every individual user.", "Existing paid subscriptions may retain earlier allowances while continuously subscribed. Managed Partner benefits are governed by the applicable agreement. A voluntary plan change or a new subscription may use current limits. A downgrade does not erase existing records; new resources are subject to the resulting allowance.", "Contact TGS if your displayed access differs from your agreement. Commerce order and supplier payments are separate from your Coffeeshop software subscription."],
+                    },
+                ],
+            },
+            {
+                slug: "whats-new",
+                title: "Release notes",
+                description: "Coffeeshop release notes for the December 2026 commercial plans update and January 2027 Commerce release.",
+                sections: [
+                    {
+                        id: "january-2027",
+                        title: "January 2027: Commerce and product management",
+                        paragraphs: ["The Commerce release introduces the Products & Commerce navigation group, a dedicated Commerce overview, storefront and product data, variant pricing, supplier mappings, draft price editing, and scoped product feeds for connected websites.", "The refreshed interface adds spacious product cards, carousel and grid browsing, search, status filters and name sorting. Product feeds expose eligible published product information without granting access to private catalog drafts or other organizations."],
+                        links: [
+                            { href: "/docs/coffeeshop-crm/commerce", label: "Commerce guide" },
+                            { href: "/docs/coffeeshop-crm/website-connections", label: "Website connection guide" },
+                        ],
+                    },
+                    {
+                        id: "december-2026",
+                        title: "December 2026: Commercial plans",
+                        paragraphs: ["The commercial plans update establishes the Free, Starter and Pro plan structure, organization resource allowances, catalog and storage safeguards, and protections for applicable managed Partner and legacy subscription benefits."],
+                        links: [{ href: "/docs/coffeeshop-crm/plans-and-billing", label: "Plans and billing guide" }],
+                    },
+                    {
+                        id: "availability",
+                        title: "Feature availability",
+                        paragraphs: ["Approved storefronts can test payments, digital delivery and configured US physical orders. Eligible verified test purchases appear in My Perks and can earn test points. Financials separates test payments, refunds and fees from actual operating totals. Live checkout and supplier submission remain disabled."],
                     },
                 ],
             },

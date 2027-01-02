@@ -12,6 +12,10 @@ const expectedPaths = [
     "/docs/coffeeshop-crm/customers",
     "/docs/coffeeshop-crm/catalog",
     "/docs/coffeeshop-crm/working-drafts",
+    "/docs/coffeeshop-crm/commerce",
+    "/docs/coffeeshop-crm/website-connections",
+    "/docs/coffeeshop-crm/plans-and-billing",
+    "/docs/coffeeshop-crm/whats-new",
     "/docs/website-manager/getting-started",
     "/docs/website-manager/maintenance-requests",
     "/docs/support/managed-services",
@@ -21,7 +25,7 @@ const origin = "https://www.thirdgenerationstudios.com";
 const buildDir = new URL("../.next/", import.meta.url);
 const readBuildFile = (path) => readFile(new URL(path, buildDir), "utf8");
 
-test("all ten docs routes are prerendered with canonical URLs and no dynamic fallback", async () => {
+test("all documented routes are prerendered with canonical URLs and no dynamic fallback", async () => {
     assert.deepEqual(docsEntries.map(({ href }) => href), expectedPaths);
     const manifest = JSON.parse(await readBuildFile("prerender-manifest.json"));
     assert.equal(manifest.dynamicRoutes["/docs/[product]/[slug]"].fallback, false);

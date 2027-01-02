@@ -1,0 +1,19 @@
+/* Storefront elements inherit each website's brand and typography. */
+.storefront-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); margin: 2rem 0; }
+.storefront-grid article, .storefront-perks { border: 1px solid currentColor; border-radius: 1rem; padding: 1rem; }
+.storefront-grid img { aspect-ratio: 1; height: auto; width: 100%; object-fit: cover; border-radius: .65rem; }
+.storefront h2, .storefront-perks h2 { font-size: 1.3rem; font-weight: 700; margin: .65rem 0; }
+.storefront-perks { margin: 1.5rem 0; }
+.storefront-perks ul { margin: .75rem 0; padding-inline-start: 1.25rem; list-style: disc; }
+.storefront-perks a, .storefront nav a { text-decoration: underline; text-underline-offset: .2em; }
+.storefront nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+.storefront summary { cursor: pointer; margin: .75rem 0; font-weight: 700; }
+.storefront-form { display: grid; gap: .75rem; max-width: 36rem; margin: 1rem 0; }
+.storefront-form fieldset { display: grid; gap: .65rem; min-width: 0; }
+.storefront-form label { display: grid; gap: .25rem; }
+.storefront-form input, .storefront-form select, .storefront-form button { border: 1px solid currentColor; border-radius: .4rem; padding: .55rem .75rem; min-height: 44px; }
+.storefront-form input, .storefront-form select { color: inherit; background: transparent; width: 100%; }
+.storefront-form option { color: #171717; background: #fff; }
+.storefront-form button { cursor: pointer; font-weight: 700; text-align: left; }
+.storefront-form button:disabled { cursor: wait; opacity: .75; }
+.storefront-form dl > div { display: flex; justify-content: space-between; gap: 1rem; }
