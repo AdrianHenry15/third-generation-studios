@@ -4,7 +4,7 @@ import { slugPattern, type Offer, type Product, type Store } from "./types"
 
 function origin() {
   try {
-    const url = new URL(process.env.COFFEESHOP_ORIGIN ?? process.env.ANJIN_COMMERCE_ORIGIN ?? "")
+    const url = new URL(process.env.COFFEESHOP_ORIGIN ?? process.env.COFFEESHOP_COMMERCE_ORIGIN ?? process.env.ANJIN_COMMERCE_ORIGIN ?? "")
     const local = ["localhost", "127.0.0.1"].includes(url.hostname)
     if (!url.username && !url.password && (url.protocol === "https:" || (local && url.protocol === "http:"))) return url
   } catch {
@@ -13,7 +13,7 @@ function origin() {
   return null
 }
 
-const readKey = () => process.env.COFFEESHOP_READ_KEY ?? process.env.ANJIN_COMMERCE_READ_KEY
+const readKey = () => process.env.COFFEESHOP_READ_KEY ?? process.env.COFFEESHOP_COMMERCE_READ_KEY ?? process.env.ANJIN_COMMERCE_READ_KEY
 const checkoutKey = () => process.env.COFFEESHOP_CHECKOUT_KEY
 export const checkoutEnabled = () => process.env.COFFEESHOP_TEST_CHECKOUT_ENABLED === "true" &&
   /^commerce_test_[0-9a-f]{64}$/.test(checkoutKey() ?? "") && !!origin()

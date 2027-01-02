@@ -1,7 +1,9 @@
 "use client"
 
-import { useRef, useState, type FormEvent } from "react"
+import { useRef, useState, useSyncExternalStore, type FormEvent } from "react"
 import { usd, variantIdPattern, type Variant, type Quote } from "./types"
+
+const subscribe = () => () => {}
 
 export function CheckoutForm({ variants }: { variants: Variant[] }) {
   const eligible = variants.filter(v => v.available !== false && v.id && variantIdPattern.test(v.id) &&
@@ -10,6 +12,7 @@ export function CheckoutForm({ variants }: { variants: Variant[] }) {
   const variant = eligible.find(v => v.id === variantId)
   const physical = variant && variant.fulfillmentType !== "digital"
   const [quote, setQuote] = useState<Quote>()
+  const interactive = useSyncExternalStore(subscribe, () => true, () => false)
   const [busy, setBusy] = useState(false)
   const [status, setStatus] = useState("")
   const attempt = useRef("")
@@ -61,6 +64,10 @@ export function CheckoutForm({ variants }: { variants: Variant[] }) {
         setStatus("This checkout expired. Start another request.")
       } else if (result.status === "destination_unavailable") {
         setStatus("Shipping and tax are unavailable for this destination.")
+      } else if (result.status === "test_checkout_unconfigured" || result.status === "physical_checkout_disabled") {
+        setStatus("This storefront’s test checkout is not ready. Contact the storefront operator.")
+      } else if (result.status === "rate_limited") {
+        setStatus("Too many checkout requests. Try again later.")
       } else if (result.status === "existing") {
         setStatus("This checkout was already processed or is closed.")
       } else if (result.status === "uncertain") {
@@ -79,7 +86,8 @@ export function CheckoutForm({ variants }: { variants: Variant[] }) {
   if (!eligible.length) return <p>Test checkout is unavailable for this product.</p>
   return <form className="storefront-form" method="post" onSubmit={submit} onChange={reset}>
     <p>Stripe test checkout. Use synthetic contact details and a Stripe test card.</p>
-    <fieldset disabled={busy}>
+    <noscript>Enable JavaScript to use test checkout.</noscript>
+    <fieldset disabled={!interactive || busy}>
       <label>Variant<select value={variantId} onChange={event => setVariant(event.target.value)}>
         {eligible.map(v => <option key={v.id} value={v.id}>{v.name} · {usd(v.priceCents)}</option>)}
       </select></label>
@@ -101,7 +109,7 @@ export function CheckoutForm({ variants }: { variants: Variant[] }) {
       <div><dt>Tax</dt><dd>{usd(quote.taxCents)}</dd></div>
       <div><dt>Total</dt><dd>{usd(quote.totalCents)}</dd></div>
     </dl>}
-    <button type="submit" disabled={busy}>{busy ? "Please wait…" : physical && !quote ? "Review shipping and tax" : "Continue to Stripe test checkout"}</button>
+    <button type="submit" disabled={!interactive || busy}>{busy ? "Please wait…" : physical && !quote ? "Review shipping and tax" : "Continue to Stripe test checkout"}</button>
     <p role="status">{status}</p>
   </form>
 }
