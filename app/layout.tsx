@@ -1,3 +1,4 @@
+import "@/lib/storefront/storefront.css";
 import "./globals.css";
 
 import { Metadata } from "next";

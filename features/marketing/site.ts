@@ -9,6 +9,7 @@ export const publicPages = [
     ["/websites/eckert-golf", "Eckert Golf Case Study"],
     ["/products", "Products"],
     ["/products/coffeeshop-crm", "Coffeeshop"],
+    ["/merchandise", "TGSSC Supply Co."],
     ["/website-care", "Website Care & Website Manager"],
     ...docsEntries.map(({ href, article, group }) =>
         [href, group ? `${group.title} · ${article.title}` : "Documentation"] as const
