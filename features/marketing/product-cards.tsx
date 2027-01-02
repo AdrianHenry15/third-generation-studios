@@ -12,7 +12,7 @@ export default function ProductCards() {
                 <ul className="mb-6 space-y-2 text-sm text-gray-200">
                     <li>CRM and customer relationships</li>
                     <li>Team scheduling and job management</li>
-                    <li>Catalog and commerce management</li>
+                    <li>Publish merchandise and manage checkout, rewards, and financial activity</li>
                 </ul>
                 <p className="mb-4 mt-auto font-semibold text-white">Start free · Paid plans from $24/month</p>
                 <div className="flex flex-wrap items-center gap-4">
@@ -26,7 +26,7 @@ export default function ProductCards() {
                 <Globe aria-hidden="true" className="mb-5 size-10 text-violet-300" />
                 <h3 className="mb-2 text-3xl font-bold text-white">TGS Website Manager</h3>
                 <p className="mb-5 text-lg text-violet-200">Your website, taken care of.</p>
-                <p className="mb-5 text-gray-300">A dedicated portal for TGS website care clients. Request updates and stay informed without searching through emails.</p>
+                <p className="mb-5 text-gray-300">Request website updates and track maintenance, completed work, and billing from one client portal.</p>
                 <ul className="mb-6 space-y-2 text-sm text-gray-200">
                     <li>Submit updates and report issues</li>
                     <li>Track maintenance request progress</li>

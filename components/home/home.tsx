@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import HeroSection from "./hero-section";
@@ -30,6 +31,10 @@ export default function Home() {
             <section id="products" className="scroll-mt-24 container mx-auto px-4 py-20">
                 <h2 className="gradient-text mb-8 text-center text-3xl font-bold">Tools to run and grow your business</h2>
                 <ProductCards />
+                <div className="mt-8 flex flex-wrap gap-5">
+                    <Link className="font-semibold text-emerald-200 underline" href="/merchandise">Explore TGSSC Supply Co.</Link>
+                    <a className="font-semibold text-violet-200 underline" href="https://anjiniso.thirdgenerationstudios.com">Discover Anjin Iso, our affiliated creative brand</a>
+                </div>
             </section>
 
             <ClientSection />
